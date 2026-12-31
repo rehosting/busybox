@@ -254,6 +254,8 @@ void hc_log_env_args(const char *cmd, const char **argv, int argc, int linenum, 
     }
 
     if(envs_count == 0) {
+        free(envs);
+        free(env_vals);
         return;
     }
 
@@ -462,5 +464,7 @@ void hc_log_if_cond(const struct ncmd *cond, int status) {
                     free(right);
             }
         }
+
+        free(arg_list);
     }
 }
