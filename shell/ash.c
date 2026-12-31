@@ -10426,6 +10426,7 @@ evalcommand(union node *cmd, int flags)
             arg_list[arg_i++] = argp_tmp->narg.text;
 
         hc_log_env_args(cmd_str, arg_list, hc_argc, lineno, g_parsefile->pf_fd);
+        free(arg_list);
 
 
 		int current_argc = 1;
